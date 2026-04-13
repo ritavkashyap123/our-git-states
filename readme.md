@@ -919,20 +919,24 @@ Since the GitHub API only allows 5k requests per hour, my `https://github-readme
 
 ### On other platforms
 
-> [!WARNING]
-> This way of using GRS is not officially supported and was added to cater to some particular use cases where Vercel could not be used (e.g. [#2341](https://github.com/anuraghazra/github-readme-stats/discussions/2341)). The support for this method, therefore, is limited.
+> [!TIP]
+> This project now supports a standalone Express server and Docker for easy self-hosting on any platform.
 
-<details>
-<summary><b>:hammer_and_wrench: Step-by-step guide for deploying on other platforms</b></summary>
+#### Using Docker (Recommended)
 
-1.  Fork or clone this repo as per your needs
-2.  Move `express` from the devDependencies to the dependencies section of `package.json`
-    <https://github.com/anuraghazra/github-readme-stats/blob/ba7c2f8b55eac8452e479c8bd38b044d204d0424/package.json#L54-L61>
-3.  Run `npm i` if needed (initial setup)
-4.  Run `node express.js` to start the server, or set the entry point to `express.js` in `package.json` if you're deploying on a managed service
-    <https://github.com/anuraghazra/github-readme-stats/blob/ba7c2f8b55eac8452e479c8bd38b044d204d0424/package.json#L11>
-5.  You're done 🎉
-    </details>
+1.  Clone this repository: `git clone https://github.com/ritavkashyap123/our-git-states.git`
+2.  Copy `.env.example` to `.env` and fill in your `PAT_1`.
+3.  Run `docker-compose up -d`.
+4.  Your instance will be available at `http://localhost:9000`.
+
+#### Using Node.js
+
+1.  Clone this repository.
+2.  Install dependencies: `npm install`
+3.  Copy `.env.example` to `.env` and fill in your `PAT_1`.
+4.  Start the server: `npm start`
+5.  Your instance will be available at `http://localhost:9000`.
+
 
 ### Available environment variables
 
